@@ -348,15 +348,17 @@
     const planEl = $('#finderPlan');
     const whyEl = $('#finderWhy');
     const cta = $('#finderCta');
-    const PLANS = [40, 80, 120, 200];
+    // Cada escalón de necesidad (Mbps) se asocia al plan del mismo nivel.
+    const TIERS = [40, 80, 120, 200];
+    const PLANS = [100, 150, 200, 300];
     const WHY = {
-      40: 'Ideal para navegar, usar redes y resolver tus pendientes en línea.',
-      80: 'Perfecto para streaming y varios dispositivos conectados a la vez.',
-      120: 'Pensado para hogares conectados y para trabajar desde casa sin interrupciones.',
-      200: 'Máxima velocidad simétrica para negocios, juegos y uso intensivo.',
+      100: 'Ideal para navegar, usar redes y resolver tus pendientes en línea.',
+      150: 'Perfecto para streaming y varios dispositivos conectados a la vez.',
+      200: 'Pensado para hogares conectados y para trabajar desde casa sin interrupciones.',
+      300: 'Máxima velocidad simétrica para negocios, juegos y uso intensivo.',
     };
     let current = 0;
-    const counter = { v: 40 };
+    const counter = { v: PLANS[0] };
 
     const update = () => {
       const base = Number($('input[name="uso"]:checked', finder).value);
@@ -364,7 +366,8 @@
       out.textContent = devices;
       range.style.setProperty('--p', `${((devices - 1) / (Number(range.max) - 1)) * 100}%`);
       const need = (base + (devices - 1) * 6) * 1.15;
-      const plan = PLANS.find((p) => p >= need) || 200;
+      const tier = TIERS.findIndex((t) => t >= need);
+      const plan = PLANS[tier === -1 ? PLANS.length - 1 : tier];
       whyEl.textContent = WHY[plan];
       cta.dataset.msg = `Hola, quiero contratar el plan de ${plan} Mbps de Procam Centla.`;
       cta.href = waUrl('info', cta.dataset.msg);
@@ -710,7 +713,7 @@
     const num = $('#gaugeNum'), fill = $('#gaugeFill');
     const g = { v: 0 };
     const gt = gsap.timeline({ repeat: -1, repeatDelay: 1.1, yoyo: true, paused: true });
-    gt.to(g, { v: 200, duration: 2.8, ease: 'power2.inOut', onUpdate: () => { num.textContent = Math.round(g.v); fill.style.strokeDashoffset = 100 - (g.v / 200) * 100; } });
+    gt.to(g, { v: 300, duration: 2.8, ease: 'power2.inOut', onUpdate: () => { num.textContent = Math.round(g.v); fill.style.strokeDashoffset = 100 - (g.v / 300) * 100; } });
     ScrollTrigger.create({ trigger: '#inicio', start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? gt.play() : gt.pause()) });
 
     // Parallax / inclinación con el puntero
